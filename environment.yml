@@ -1,0 +1,21 @@
+name: genatator-data
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - pandas
+  - pyarrow
+  - matplotlib
+  - seaborn
+  - requests
+  - tqdm
+  - biopython
+  - pyfaidx
+  - gffutils
+  - jupyterlab
+  - ncbi-datasets-cli
+  - pip:
+      - datasets

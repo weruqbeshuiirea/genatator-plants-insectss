@@ -218,3 +218,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# данные и результаты
+data/
+results/
+*.zip
+*.fa
+*.fasta
+*.fna
+*.gff
+*.gff3
+*.gtf
+*.parquet
+
+# служебное
+.ipynb_checkpoints/
+.DS_Store
