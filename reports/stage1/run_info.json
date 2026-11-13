@@ -1,0 +1,8 @@
+{
+  "run_date": "2026-11-13",
+  "datasets_cli_version": "datasets version: 18.41.1",
+  "taxa": {
+    "plants": "33090",
+    "insects": "50557"
+  }
+}
