@@ -15,6 +15,7 @@
 """
 import argparse
 import json
+import re
 import subprocess
 import sys
 import time
@@ -42,9 +43,10 @@ LEVEL_RANK = {"contig": 1, "scaffold": 2, "chromosome": 3, "complete genome": 4}
 # --------------------------------------------------------------------------
 # 1. Скачивание
 # --------------------------------------------------------------------------
-def fetch_reports(taxon: str, raw_path: Path, refresh: bool = False, retries: int = 3) -> None:
-    """Скачивает метаданные всех сборок таксона в JSON Lines."""
-    if raw_path.exists() and raw_path.stat().st_size > 0 and not refresh:
+def fetch_reports(taxon: str, raw_path: Path, refresh: bool = False, retries: int = 3,
+                  extra_args=(), allow_empty: bool = False) -> None:
+    """Скачивает метаданные сборок таксона в JSON Lines (extra_args: доп. флаги datasets)."""
+    if raw_path.exists() and not refresh and (allow_empty or raw_path.stat().st_size > 0):
         print(f"[кэш] использую {raw_path}")
         return
     raw_path.parent.mkdir(parents=True, exist_ok=True)
@@ -54,12 +56,13 @@ def fetch_reports(taxon: str, raw_path: Path, refresh: bool = False, retries: in
         "--assembly-source", "all",
         "--as-json-lines",
         "--limit", "all",
+        *extra_args,
     ]
     for attempt in range(1, retries + 1):
         print(f"[скачивание] попытка {attempt}/{retries}: {' '.join(cmd)}")
         with open(tmp_path, "w") as out:
             result = subprocess.run(cmd, stdout=out, stderr=subprocess.PIPE, text=True)
-        if result.returncode == 0 and tmp_path.stat().st_size > 0:
+        if result.returncode == 0 and (allow_empty or tmp_path.stat().st_size > 0):
             tmp_path.replace(raw_path)
             return
         print(f"  ошибка: {result.stderr.strip()[:300]}")
@@ -86,37 +89,52 @@ def load_reports(path: Path) -> list:
 # --------------------------------------------------------------------------
 # 2. Разбор записей
 # --------------------------------------------------------------------------
+def _snake(name: str) -> str:
+    """assemblyLevel -> assembly_level (ключи бывают и camelCase, и snake_case)."""
+    return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", name).lower()
+
+
+def normalize_keys(obj):
+    """Рекурсивно приводит все ключи JSON к snake_case."""
+    if isinstance(obj, dict):
+        return {_snake(k): normalize_keys(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [normalize_keys(v) for v in obj]
+    return obj
+
+
 def flatten(report: dict) -> dict:
-    info = report.get("assemblyInfo") or {}
-    stats = report.get("assemblyStats") or {}
-    ann = report.get("annotationInfo") or {}
+    report = normalize_keys(report)
+    info = report.get("assembly_info") or {}
+    stats = report.get("assembly_stats") or {}
+    ann = report.get("annotation_info") or {}
     org = report.get("organism") or {}
-    gene_counts = (ann.get("stats") or {}).get("geneCounts") or {}
+    gene_counts = (ann.get("stats") or {}).get("gene_counts") or {}
     accession = report["accession"]
-    paired = report.get("pairedAccession") or (info.get("pairedAssembly") or {}).get("accession")
+    paired = report.get("paired_accession") or (info.get("paired_assembly") or {}).get("accession")
     return {
         "accession": accession,
         "paired_accession": paired,
-        "is_refseq_record": report.get("sourceDatabase") == "SOURCE_DATABASE_REFSEQ"
+        "is_refseq_record": report.get("source_database") == "SOURCE_DATABASE_REFSEQ"
         or accession.startswith("GCF_"),
-        "assembly_level": (info.get("assemblyLevel") or "").lower(),
-        "refseq_category": (info.get("refseqCategory") or "").lower(),
-        "assembly_status": info.get("assemblyStatus", ""),
-        "is_atypical": bool((info.get("atypical") or {}).get("isAtypical")),
+        "assembly_level": (info.get("assembly_level") or "").lower(),
+        "refseq_category": (info.get("refseq_category") or "").lower(),
+        "assembly_status": info.get("assembly_status", ""),
+        "is_atypical": bool((info.get("atypical") or {}).get("is_atypical")),
         "has_annotation": bool(ann),
         "annotation_provider": ann.get("provider", ""),
         "annotation_name": ann.get("name", ""),
         "annotation_pipeline": ann.get("pipeline", ""),
         "genes_total": gene_counts.get("total"),
-        "genes_protein_coding": gene_counts.get("proteinCoding"),
-        "genes_non_coding": gene_counts.get("nonCoding"),
-        "tax_id": org.get("taxId"),
-        "organism": org.get("organismName", ""),
-        "release_date": info.get("releaseDate", ""),
-        "assembly_name": info.get("assemblyName", ""),
-        "total_length": int(stats.get("totalSequenceLength") or 0),
-        "contig_n50": stats.get("contigN50"),
-        "scaffold_n50": stats.get("scaffoldN50"),
+        "genes_protein_coding": gene_counts.get("protein_coding"),
+        "genes_non_coding": gene_counts.get("non_coding"),
+        "tax_id": org.get("tax_id"),
+        "organism": org.get("organism_name", ""),
+        "release_date": info.get("release_date", ""),
+        "assembly_name": info.get("assembly_name", ""),
+        "total_length": int(stats.get("total_sequence_length") or 0),
+        "contig_n50": stats.get("contig_n50"),
+        "scaffold_n50": stats.get("scaffold_n50"),
     }
 
 
@@ -128,11 +146,12 @@ def assembly_key(row) -> str:
     return row["accession"]
 
 
-def merge_pairs(records: pd.DataFrame) -> pd.DataFrame:
+def merge_pairs(records: pd.DataFrame, reference_accessions: set) -> pd.DataFrame:
     """Одна строка на сборку: GCA и GCF-версии одной сборки объединяются."""
     records = records.copy()
     records["assembly_key"] = records.apply(assembly_key, axis=1)
     records["level_rank"] = records["assembly_level"].map(LEVEL_RANK).fillna(0).astype(int)
+    records["in_reference_list"] = records["accession"].isin(reference_accessions)
     records["refseq_annotation_flag"] = records["has_annotation"] & records[
         "annotation_provider"
     ].str.contains("refseq", case=False, na=False)
@@ -146,7 +165,8 @@ def merge_pairs(records: pd.DataFrame) -> pd.DataFrame:
         release_date=("release_date", lambda s: min([x for x in s if x], default="")),
         level_rank=("level_rank", "max"),
         has_refseq_record=("is_refseq_record", "any"),
-        is_reference=("refseq_category", lambda s: (s == "reference genome").any()),
+        is_reference=("in_reference_list", "any"),
+        is_reference_field=("refseq_category", lambda s: (s == "reference genome").any()),
         is_representative=("refseq_category", lambda s: (s == "representative genome").any()),
         has_any_annotation=("has_annotation", "any"),
         has_refseq_annotation=("refseq_annotation_flag", "any"),
@@ -173,9 +193,10 @@ def summary_table(df: pd.DataFrame) -> pd.DataFrame:
     rows = [
         ("1. Всего сборок", total),
         ("2. Chromosome-level или complete", int(chrom.sum())),
-        ("3. Референсные (reference genome)", int(df["is_reference"].sum())),
+        ("3. Референсные (reference genome, по фильтру --reference)", int(df["is_reference"].sum())),
         ("4. С любой аннотацией", int(df["has_any_annotation"].sum())),
         ("5. С RefSeq-аннотацией", int(df["has_refseq_annotation"].sum())),
+        ("Доп.: reference по полю refseq_category (для сравнения)", int(df["is_reference_field"].sum())),
         ("Доп.: representative genome", int(df["is_representative"].sum())),
         ("Доп.: chromosome-level + любая аннотация", int((chrom & df["has_any_annotation"]).sum())),
         ("Доп.: chromosome-level + RefSeq-аннотация", int((chrom & df["has_refseq_annotation"]).sum())),
@@ -285,8 +306,21 @@ def main() -> None:
         reports = load_reports(raw_path)
         print(f"[{group}] записей в файле: {len(reports)}")
 
+        # Официальный список reference-сборок: тот же фильтр, что на сайте NCBI
+        ref_path = RAW_DIR / f"reference_{group}_taxon{taxon}.jsonl"
+        fetch_reports(taxon, ref_path, refresh=args.refresh, extra_args=["--reference"], allow_empty=True)
+        reference_accessions = {r["accession"] for r in load_reports(ref_path)}
+        print(f"[{group}] reference-записей по фильтру --reference: {len(reference_accessions)}")
+
         records = pd.DataFrame([flatten(r) for r in reports])
-        merged = merge_pairs(records)
+        if (records["organism"] == "").all() or (records["assembly_level"] == "").all():
+            first_keys = sorted(reports[0].keys()) if reports else []
+            sys.exit(
+                f"[{group}] Не удалось прочитать поля сборок (названия вида/уровня пустые). "
+                f"Формат JSON отличается от ожидаемого. Ключи первой записи: {first_keys}. "
+                f"Пришли первые 1500 символов файла {raw_path.name}."
+            )
+        merged = merge_pairs(records, reference_accessions)
         print(f"[{group}] уникальных сборок после склейки GCA/GCF: {len(merged)}")
 
         # Проверка: у RefSeq-записей должна быть аннотация
