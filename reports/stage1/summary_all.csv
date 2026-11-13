@@ -1,0 +1,23 @@
+group,category,count,percent
+plants,1. Всего сборок,10702,100.0
+plants,2. Chromosome-level или complete,0,0.0
+plants,3. Референсные (reference genome),0,0.0
+plants,4. С любой аннотацией,0,0.0
+plants,5. С RefSeq-аннотацией,0,0.0
+plants,Доп.: representative genome,0,0.0
+plants,Доп.: chromosome-level + любая аннотация,0,0.0
+plants,Доп.: chromosome-level + RefSeq-аннотация,0,0.0
+plants,"Доп.: уникальных видов (по названию, приближённо)",1,0.0
+plants,Доп.: видов с RefSeq-аннотацией,0,0.0
+plants,Доп.: атипичные сборки,0,0.0
+insects,1. Всего сборок,11984,100.0
+insects,2. Chromosome-level или complete,0,0.0
+insects,3. Референсные (reference genome),0,0.0
+insects,4. С любой аннотацией,0,0.0
+insects,5. С RefSeq-аннотацией,0,0.0
+insects,Доп.: representative genome,0,0.0
+insects,Доп.: chromosome-level + любая аннотация,0,0.0
+insects,Доп.: chromosome-level + RefSeq-аннотация,0,0.0
+insects,"Доп.: уникальных видов (по названию, приближённо)",1,0.0
+insects,Доп.: видов с RefSeq-аннотацией,0,0.0
+insects,Доп.: атипичные сборки,0,0.0
