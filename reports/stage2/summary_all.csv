@@ -1,0 +1,9 @@
+category,total_transcripts,share_of_four_categories_%,assemblies_with_at_least_one,median_per_assembly,max_per_assembly,group
+известные mRNA (NM_),146037,1.02,96,0.0,48147,plants
+предсказанные mRNA (XM_),12654436,88.28,269,42777.0,152213,plants
+известные lncRNA (NR_),4519,0.03,9,0.0,3878,plants
+предсказанные lncRNA (XR_),1528720,10.67,256,3719.0,47760,plants
+известные mRNA (NM_),47832,0.44,86,0.0,30789,insects
+предсказанные mRNA (XM_),10252355,93.26,435,23336.0,46742,insects
+известные lncRNA (NR_),2394,0.02,6,0.0,2374,insects
+предсказанные lncRNA (XR_),691282,6.29,424,1370.0,8571,insects

@@ -152,9 +152,12 @@ def merge_pairs(records: pd.DataFrame, reference_accessions: set) -> pd.DataFram
     records["assembly_key"] = records.apply(assembly_key, axis=1)
     records["level_rank"] = records["assembly_level"].map(LEVEL_RANK).fillna(0).astype(int)
     records["in_reference_list"] = records["accession"].isin(reference_accessions)
-    records["refseq_annotation_flag"] = records["has_annotation"] & records[
-        "annotation_provider"
-    ].str.contains("refseq", case=False, na=False)
+    # RefSeq-аннотация = у сборки есть аннотация и это RefSeq-запись (GCF_). Аннотация может быть
+    # рассчитана конвейером NCBI (provider "NCBI RefSeq") или перенесена от авторов/баз данных
+    # (например, FlyBase у Drosophila melanogaster, TAIR/Araport у Arabidopsis thaliana).
+    records["refseq_annotation_flag"] = records["has_annotation"] & records["is_refseq_record"]
+    records["refseq_ann_provider"] = records["annotation_provider"].where(records["refseq_annotation_flag"], "")
+    records["refseq_ann_pipeline"] = records["annotation_pipeline"].where(records["refseq_annotation_flag"], "")
 
     grouped = records.groupby("assembly_key", sort=True)
     merged = grouped.agg(
@@ -170,6 +173,8 @@ def merge_pairs(records: pd.DataFrame, reference_accessions: set) -> pd.DataFram
         is_representative=("refseq_category", lambda s: (s == "representative genome").any()),
         has_any_annotation=("has_annotation", "any"),
         has_refseq_annotation=("refseq_annotation_flag", "any"),
+        refseq_annotation_provider=("refseq_ann_provider", lambda s: next((x for x in s if x), "")),
+        refseq_annotation_pipeline=("refseq_ann_pipeline", lambda s: next((x for x in s if x), "")),
         is_atypical=("is_atypical", "any"),
         total_length=("total_length", "max"),
         scaffold_n50=("scaffold_n50", "max"),
@@ -196,6 +201,10 @@ def summary_table(df: pd.DataFrame) -> pd.DataFrame:
         ("3. Референсные (reference genome, по фильтру --reference)", int(df["is_reference"].sum())),
         ("4. С любой аннотацией", int(df["has_any_annotation"].sum())),
         ("5. С RefSeq-аннотацией", int(df["has_refseq_annotation"].sum())),
+        ("Доп.: RefSeq-аннотация от конвейера NCBI (provider = NCBI RefSeq)",
+         int((df["has_refseq_annotation"] & df["refseq_annotation_provider"].str.contains("ncbi refseq", case=False, na=False)).sum())),
+        ("Доп.: RefSeq-аннотация перенесена от авторов/баз данных",
+         int((df["has_refseq_annotation"] & ~df["refseq_annotation_provider"].str.contains("ncbi refseq", case=False, na=False)).sum())),
         ("Доп.: reference по полю refseq_category (для сравнения)", int(df["is_reference_field"].sum())),
         ("Доп.: representative genome", int(df["is_representative"].sum())),
         ("Доп.: chromosome-level + любая аннотация", int((chrom & df["has_any_annotation"]).sum())),

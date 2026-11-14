@@ -1,0 +1,12 @@
+accession,organism,mrna_known,mrna_predicted,lncrna_known,lncrna_predicted,frac_predicted_of_mrna
+GCF_000005575.2,Anopheles gambiae str. PEST,0,14089,0,0,0.9990781449439796
+GCF_943734725.1,Anopheles marshallii,0,12025,0,0,0.9989200863930886
+GCF_000209185.1,Culex quinquefasciatus,0,18883,0,0,1.0
+GCF_000005115.1,Drosophila ananassae,0,21191,0,0,1.0
+GCF_000005135.1,Drosophila erecta,0,19592,0,0,1.0
+GCF_000005195.2,Drosophila persimilis,0,16878,0,0,1.0
+GCF_000005215.3,Drosophila sechellia,0,16471,0,0,1.0
+GCF_000754195.2,Drosophila simulans,0,24119,0,0,1.0
+GCF_000005245.1,Drosophila virilis,0,20548,0,0,1.0
+GCF_000005975.2,Drosophila yakuba,0,23304,0,0,1.0
+GCF_000006295.1,Pediculus humanus corporis,0,10760,0,0,1.0
