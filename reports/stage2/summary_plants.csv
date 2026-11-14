@@ -1,0 +1,5 @@
+category,total_transcripts,share_of_four_categories_%,assemblies_with_at_least_one,median_per_assembly,max_per_assembly
+известные mRNA (NM_),146037,1.02,96,0.0,48147
+предсказанные mRNA (XM_),12654436,88.28,269,42777.0,152213
+известные lncRNA (NR_),4519,0.03,9,0.0,3878
+предсказанные lncRNA (XR_),1528720,10.67,256,3719.0,47760

@@ -1,0 +1,15 @@
+accession,organism,mrna_known,mrna_predicted,lncrna_known,lncrna_predicted,frac_predicted_of_mrna
+GCF_000733215.1,Auxenochlorella protothecoides,0,7014,0,0,1.0
+GCF_002220235.1,Bathycoccus prasinos,0,7807,0,0,0.9882278481012658
+GCF_000002595.2,Chlamydomonas reinhardtii,0,19527,0,0,1.0
+GCF_000147415.1,Chlorella variabilis,0,9780,0,0,1.0
+GCF_000258705.1,Coccomyxa subellipsoidea C-169,0,9839,0,0,1.0
+GCF_000224045.1,Cucumis sativus,0,19774,0,0,1.0
+GCF_000184155.1,Fragaria vesca subsp. vesca,0,23234,0,0,0.9963549037265749
+GCF_000090985.2,Micromonas commoda,0,10041,0,0,0.9902366863905325
+GCF_000151265.4,Micromonas pusilla CCMP1545,0,10237,0,0,0.9990241046159851
+GCF_000611645.1,Monoraphidium neglectum,0,16734,0,0,0.998746642793196
+GCF_000005425.2,Oryza sativa Japonica Group,28392,0,0,0,0.0
+GCF_000092065.1,Ostreococcus lucimarinus CCE9901,0,7603,0,0,0.997899986874918
+GCF_000214015.3,Ostreococcus tauri,0,7662,0,0,0.9866082925573011
+GCF_000143455.1,Volvox carteri f. nagariensis,0,14333,0,0,0.9997907366071429

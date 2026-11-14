@@ -3,11 +3,13 @@ category,count,percent
 2. Chromosome-level или complete,5438,52.1
 "3. Референсные (reference genome, по фильтру --reference)",4107,39.4
 4. С любой аннотацией,1075,10.3
-5. С RefSeq-аннотацией,263,2.5
+5. С RefSeq-аннотацией,271,2.6
+Доп.: RefSeq-аннотация от конвейера NCBI (provider = NCBI RefSeq),263,2.5
+Доп.: RefSeq-аннотация перенесена от авторов/баз данных,8,0.1
 Доп.: reference по полю refseq_category (для сравнения),4110,39.4
 Доп.: representative genome,0,0.0
 Доп.: chromosome-level + любая аннотация,725,7.0
-Доп.: chromosome-level + RefSeq-аннотация,205,2.0
+Доп.: chromosome-level + RefSeq-аннотация,211,2.0
 "Доп.: уникальных видов (по названию, приближённо)",4200,40.3
-Доп.: видов с RefSeq-аннотацией,210,2.0
+Доп.: видов с RefSeq-аннотацией,218,2.1
 Доп.: атипичные сборки,751,7.2

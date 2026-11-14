@@ -3,23 +3,27 @@ plants,1. Всего сборок,10430,100.0
 plants,2. Chromosome-level или complete,5438,52.1
 plants,"3. Референсные (reference genome, по фильтру --reference)",4107,39.4
 plants,4. С любой аннотацией,1075,10.3
-plants,5. С RefSeq-аннотацией,263,2.5
+plants,5. С RefSeq-аннотацией,271,2.6
+plants,Доп.: RefSeq-аннотация от конвейера NCBI (provider = NCBI RefSeq),263,2.5
+plants,Доп.: RefSeq-аннотация перенесена от авторов/баз данных,8,0.1
 plants,Доп.: reference по полю refseq_category (для сравнения),4110,39.4
 plants,Доп.: representative genome,0,0.0
 plants,Доп.: chromosome-level + любая аннотация,725,7.0
-plants,Доп.: chromosome-level + RefSeq-аннотация,205,2.0
+plants,Доп.: chromosome-level + RefSeq-аннотация,211,2.0
 plants,"Доп.: уникальных видов (по названию, приближённо)",4200,40.3
-plants,Доп.: видов с RefSeq-аннотацией,210,2.0
+plants,Доп.: видов с RefSeq-аннотацией,218,2.1
 plants,Доп.: атипичные сборки,751,7.2
 insects,1. Всего сборок,11547,100.0
 insects,2. Chromosome-level или complete,4498,39.0
 insects,"3. Референсные (reference genome, по фильтру --reference)",6019,52.1
 insects,4. С любой аннотацией,669,5.8
-insects,5. С RefSeq-аннотацией,428,3.7
+insects,5. С RefSeq-аннотацией,436,3.8
+insects,Доп.: RefSeq-аннотация от конвейера NCBI (provider = NCBI RefSeq),428,3.7
+insects,Доп.: RefSeq-аннотация перенесена от авторов/баз данных,8,0.1
 insects,Доп.: reference по полю refseq_category (для сравнения),6019,52.1
 insects,Доп.: representative genome,0,0.0
 insects,Доп.: chromosome-level + любая аннотация,299,2.6
-insects,Доп.: chromosome-level + RefSeq-аннотация,225,1.9
+insects,Доп.: chromosome-level + RefSeq-аннотация,229,2.0
 insects,"Доп.: уникальных видов (по названию, приближённо)",6256,54.2
-insects,Доп.: видов с RefSeq-аннотацией,335,2.9
+insects,Доп.: видов с RefSeq-аннотацией,337,2.9
 insects,Доп.: атипичные сборки,358,3.1
