@@ -228,7 +228,7 @@ def level_table(df: pd.DataFrame) -> pd.DataFrame:
 # 4. Графики
 # --------------------------------------------------------------------------
 def plot_summary(tables: dict, path: Path) -> None:
-    fig, axes = plt.subplots(1, len(tables), figsize=(7 * len(tables), 5))
+    fig, axes = plt.subplots(1, len(tables), figsize=(8 * len(tables), 5))
     if len(tables) == 1:
         axes = [axes]
     for ax, (group, table) in zip(axes, tables.items()):
@@ -237,7 +237,7 @@ def plot_summary(tables: dict, path: Path) -> None:
         xmax = max(main["count"].max(), 1)
         for i, (c, p) in enumerate(zip(main["count"], main["percent"])):
             ax.text(c + xmax * 0.01, i, f"{c} ({p:.1f}%)", va="center")
-        ax.set_xlim(0, xmax * 1.3)
+        ax.set_xlim(0, xmax * 1.6)
         ax.set_title(f"{group}: сборки в NCBI")
         ax.set_xlabel("Число сборок")
     fig.tight_layout()
