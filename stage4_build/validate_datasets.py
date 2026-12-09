@@ -10,11 +10,11 @@ a = ap.parse_args(); root = Path(a.dir); errors = []
 def err(m): errors.append(m); print("ERROR:", m)
 
 # ---- gene finding
-files = sorted(glob.glob(str(root / "gene_finding/data/*/*/*.parquet")))
+files = sorted(glob.glob(str(root / "gene_finding/data/**/*.parquet"), recursive=True))
 chroms = {"train": set(), "validation": set()}
 rng = np.random.default_rng(0)
 for f in files:
-    split = Path(f).parts[-3]
+    split = "validation" if "validation" in Path(f).parts else "train"
     m = json.loads(pq.read_table(f, columns=["metadata"]).column(0)[0].as_py())
     chroms[split].add((m["genome"], m["chrom"]))
     if m["split"] != split: err(f"{f}: split в metadata != папка")
