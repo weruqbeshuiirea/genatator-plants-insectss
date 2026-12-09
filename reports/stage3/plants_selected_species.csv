@@ -1,13 +1,10 @@
 accession,organism,tax_id,class,order,family,genus,assembly_level,contig_n50_eff,genome_size,n_fraction,mrna_known,mrna_predicted,mrna_total,lncrna_total,refseq_annotation_provider,release_date,is_model
 GCF_000001735.4,Arabidopsis thaliana,3702,Magnoliopsida,Brassicales,Brassicaceae,Arabidopsis,chromosome,11194537,119146348,0.0015581174170776757,48147,0,52177,3878,TAIR and Araport,2018-03-15,True
-GCF_000002595.2,Chlamydomonas reinhardtii,3055,Chlorophyceae,Chlamydomonadales,Chlamydomonadaceae,Chlamydomonas,chromosome,215409,111098438,0.03645608410804124,0,19527,19527,0,DOE Joint Genome Institute,2018-01-26,False
 GCF_000002775.5,Populus trichocarpa,3694,Magnoliopsida,Malpighiales,Salicaceae,Populus,chromosome,13159747,392162179,0.0015044796045974307,2,51740,51840,3191,NCBI RefSeq,2022-10-20,False
 GCF_000003195.3,Sorghum bicolor,4558,Magnoliopsida,Poales,Poaceae,Sorghum,chromosome,1310030,708735318,0.04708588545322079,0,39132,39248,5898,NCBI RefSeq,2017-04-07,False
 GCF_000004075.3,Cucumis sativus,3659,Magnoliopsida,Cucurbitales,Cucurbitaceae,Cucumis,chromosome,8937712,224801081,0.00016089780280015287,310,30487,30919,3533,NCBI RefSeq,2019-11-15,False
 GCF_000004515.6,Glycine max,3847,Magnoliopsida,Fabales,Fabaceae,Glycine,chromosome,419290,978386919,0.026481237122917833,8110,65925,74206,5695,NCBI RefSeq,2021-03-10,False
 GCF_000005505.3,Brachypodium distachyon,15368,Magnoliopsida,Poales,Poaceae,Brachypodium,chromosome,21988513,271163419,0.001563477852445816,96,37715,37892,5550,NCBI RefSeq,2018-01-24,False
-GCF_000090985.2,Micromonas commoda,296587,Mamiellophyceae,Mamiellales,Mamiellaceae,Micromonas,complete genome,1394110,20989326,0.0,0,10041,10140,0,Micromonas genome consortium,2009-04-10,False
-GCF_000092065.1,Ostreococcus lucimarinus CCE9901,436017,Mamiellophyceae,Mamiellales,Bathycoccaceae,Ostreococcus,complete genome,708927,13204888,0.0,0,7603,7619,0,US DOE Joint Genome Institute,2007-04-10,False
 GCF_000147395.1,Oryza glaberrima,4538,Magnoliopsida,Poales,Poaceae,Oryza,chromosome,15217274,347321046,3.742934714057178e-06,0,36133,36216,3789,NCBI RefSeq,2021-03-10,False
 GCF_000230855.2,Cajanus cajan,3821,Magnoliopsida,Fabales,Fabaceae,Cajanus,chromosome,15960151,750455698,1.785315247215813e-05,0,48008,48095,3820,NCBI RefSeq,2025-08-12,False
 GCF_000231095.2,Oryza brachyantha,4533,Magnoliopsida,Poales,Poaceae,Oryza,chromosome,11392507,263195077,5.319248429613843e-06,10,29997,30090,1802,NCBI RefSeq,2021-03-10,False
@@ -26,7 +23,6 @@ GCF_001633185.2,Quercus lobata,97700,Magnoliopsida,Fagales,Fagaceae,Quercus,chro
 GCF_001659605.2,Manihot esculenta,3983,Magnoliopsida,Malpighiales,Euphorbiaceae,Manihot,chromosome,3258867,639586700,0.0038655353527520253,0,49175,49290,2221,NCBI RefSeq,2021-08-13,False
 GCF_002127325.2,Helianthus annuus,4232,Magnoliopsida,Asterales,Asteraceae,Helianthus,chromosome,2005037,3009595538,0.020568556876960686,0,75584,75695,41818,NCBI RefSeq,2020-07-15,False
 GCF_002211085.1,Panicum hallii,206008,Magnoliopsida,Poales,Poaceae,Panicum,chromosome,1111465,535889049,0.013734186234509171,0,37612,37612,3057,NCBI RefSeq,2018-05-01,False
-GCF_002220235.1,Bathycoccus prasinos,41875,Mamiellophyceae,Mamiellales,Bathycoccaceae,Bathycoccus,chromosome,663424,14958006,0.0011948785152245955,0,7807,7900,0,Genoscope,2012-11-22,False
 GCF_002575655.3,Aegilops tauschii subsp. strangulata,200361,Magnoliopsida,Poales,Poaceae,Aegilops,chromosome,36601549,4122383441,0.00033254063325738326,7,57805,57892,15787,NCBI RefSeq,2024-10-03,False
 GCF_002870075.5,Lactuca sativa,4236,Magnoliopsida,Asterales,Asteraceae,Lactuca,complete genome,324639535,2601098885,0.0,9,49388,49518,11458,NCBI RefSeq,2025-12-23,False
 GCF_002878395.1,Capsicum annuum,4072,Magnoliopsida,Solanales,Solanaceae,Capsicum,chromosome,122789,3211819707,0.027331947621056174,334,50942,51555,9829,NCBI RefSeq,2018-01-30,False
