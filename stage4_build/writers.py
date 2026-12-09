@@ -6,15 +6,16 @@ import pyarrow.parquet as pq
 
 
 def nested_array(M):
-    """(L, C) -> list<fixed_size_list<C>> с одной строкой. Тип внутренних значений = dtype M."""
+    """(L, C) -> large_list<fixed_size_list<float>[C]> с одной строкой (как в эталоне GENATATOR на человеке)."""
     L, C = M.shape
     inner = pa.FixedSizeListArray.from_arrays(pa.array(M.reshape(-1)), C)
-    return pa.ListArray.from_arrays(pa.array([0, L], type=pa.int32()), inner)
+    return pa.LargeListArray.from_arrays(pa.array([0, L], type=pa.int64()), inner)
 
 
 def write_gene_finding_block(path, dna, targets, meta):
-    tbl = pa.table({"dna_sequence": pa.array([dna]), "targets": nested_array(targets.astype(np.float32)),
-                    "metadata": pa.array([json.dumps(meta)])})
+    tbl = pa.table({"dna_sequence": pa.array([dna], type=pa.large_string()),
+                    "targets": nested_array(targets.astype(np.float32)),
+                    "metadata": pa.array([json.dumps(meta)], type=pa.large_string())})
     pq.write_table(tbl, path, compression="zstd")
 
 
@@ -34,8 +35,8 @@ class SegWriter:
         dna, lab, md, st = zip(*self.buf)
         arrs = [nested_array(l) for l in lab]
         labels = pa.concat_arrays(arrs)
-        tbl = pa.table({"dna_sequence": pa.array(dna), "labels": labels,
-                        "metadata": pa.array(md), "status": pa.array(st, type=pa.int64())})
+        tbl = pa.table({"dna_sequence": pa.array(dna, type=pa.large_string()), "labels": labels,
+                        "metadata": pa.array(md, type=pa.large_string()), "status": pa.array(st, type=pa.int64())})
         if self.w is None:
             self.w = pq.ParquetWriter(self.path, tbl.schema, compression="zstd")
         self.w.write_table(tbl)

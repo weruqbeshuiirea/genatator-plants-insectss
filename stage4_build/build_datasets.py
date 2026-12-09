@@ -66,8 +66,8 @@ def main():
             if (info.get("location") or "") in ORGANELLE_LOCATIONS:
                 continue                                         # органеллы пропускаем
             role = info.get("role") or ("assembled-molecule" if chrom.startswith("NC_") else "scaffold")
-            if role != "assembled-molecule" and len(seq) < D["min_scaffold_len"]:
-                continue                                         # мелкие нехромосомные скаффолды пропускаем
+            if role != "assembled-molecule" and (D.get("only_assembled_molecules", True) or len(seq) < D["min_scaffold_len"]):
+                continue                                         # нехромосомные скаффолды пропускаем
             split = "validation" if chrom in heldout else "train"
             if set(seq) - set("ACGTN"):
                 seq = "".join(ch if ch in "ACGTN" else "N" for ch in seq)
@@ -75,11 +75,13 @@ def main():
             for b0 in range(0, len(seq), B):                     # gene finding: блоки <= B
                 b1 = min(b0 + B, len(seq))
                 T = gene_finding_targets(ctx, b0, b1, D["boundary_width_nt"], D["boundary_decay"])
-                meta = dict(genome=acc, split=split, chrom=chrom, start=b0, end=b1, chrom_length=len(seq),
-                            sequence_length=b1 - b0, target_shape=[b1 - b0, 12], target_names=TARGET_NAMES, block_size_bp=B)
-                d = gf / "data" / split / f"{shard[split]:05d}"
+                fname = f"{acc}__{chrom}__{b0:012d}_{b1:012d}.parquet"     # как в эталоне: <геном>__<хромосома>__<старт>_<конец>
+                meta = dict(genome=acc, split=split, chrom=chrom, chrom_length=len(seq), target_names=TARGET_NAMES,
+                            full_chromosome_target_built_before_slicing=True, start=b0, end=b1,
+                            sequence_length=b1 - b0, target_shape=[b1 - b0, 12], block_size_bp=B, parquet_file=fname)
+                d = gf / "data" / split / (f"{shard[split]:05d}" if split == "train" else "")
                 d.mkdir(parents=True, exist_ok=True)
-                write_gene_finding_block(d / f"{acc}__{chrom}__{b0}.parquet", seq[b0:b1], T, meta)
+                write_gene_finding_block(d / fname, seq[b0:b1], T, meta)
                 counters[split] += 1
                 if counters[split] % 100 == 0:
                     shard[split] += 1
