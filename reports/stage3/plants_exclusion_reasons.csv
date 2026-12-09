@@ -1,8 +1,9 @@
 reason,n
-SELECTED,151
-assembly_level,60
+SELECTED,147
+assembly_level,54
 not_current,36
-low_contig_n50,17
+low_contig_n50,16
+not_in_taxon_filter,11
 too_large,5
 atypical,1
 too_many_N,1
