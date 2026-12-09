@@ -1,0 +1,152 @@
+accession,organism,tax_id,class,order,family,genus,assembly_level,contig_n50_eff,genome_size,n_fraction,mrna_known,mrna_predicted,mrna_total,lncrna_total,refseq_annotation_provider,release_date,is_model
+GCF_000001735.4,Arabidopsis thaliana,3702,Magnoliopsida,Brassicales,Brassicaceae,Arabidopsis,chromosome,11194537,119146348,0.0015581174170776757,48147,0,52177,3878,TAIR and Araport,2018-03-15,True
+GCF_000002595.2,Chlamydomonas reinhardtii,3055,Chlorophyceae,Chlamydomonadales,Chlamydomonadaceae,Chlamydomonas,chromosome,215409,111098438,0.03645608410804124,0,19527,19527,0,DOE Joint Genome Institute,2018-01-26,False
+GCF_000002775.5,Populus trichocarpa,3694,Magnoliopsida,Malpighiales,Salicaceae,Populus,chromosome,13159747,392162179,0.0015044796045974307,2,51740,51840,3191,NCBI RefSeq,2022-10-20,False
+GCF_000003195.3,Sorghum bicolor,4558,Magnoliopsida,Poales,Poaceae,Sorghum,chromosome,1310030,708735318,0.04708588545322079,0,39132,39248,5898,NCBI RefSeq,2017-04-07,False
+GCF_000004075.3,Cucumis sativus,3659,Magnoliopsida,Cucurbitales,Cucurbitaceae,Cucumis,chromosome,8937712,224801081,0.00016089780280015287,310,30487,30919,3533,NCBI RefSeq,2019-11-15,False
+GCF_000004515.6,Glycine max,3847,Magnoliopsida,Fabales,Fabaceae,Glycine,chromosome,419290,978386919,0.026481237122917833,8110,65925,74206,5695,NCBI RefSeq,2021-03-10,False
+GCF_000005505.3,Brachypodium distachyon,15368,Magnoliopsida,Poales,Poaceae,Brachypodium,chromosome,21988513,271163419,0.001563477852445816,96,37715,37892,5550,NCBI RefSeq,2018-01-24,False
+GCF_000090985.2,Micromonas commoda,296587,Mamiellophyceae,Mamiellales,Mamiellaceae,Micromonas,complete genome,1394110,20989326,0.0,0,10041,10140,0,Micromonas genome consortium,2009-04-10,False
+GCF_000092065.1,Ostreococcus lucimarinus CCE9901,436017,Mamiellophyceae,Mamiellales,Bathycoccaceae,Ostreococcus,complete genome,708927,13204888,0.0,0,7603,7619,0,US DOE Joint Genome Institute,2007-04-10,False
+GCF_000147395.1,Oryza glaberrima,4538,Magnoliopsida,Poales,Poaceae,Oryza,chromosome,15217274,347321046,3.742934714057178e-06,0,36133,36216,3789,NCBI RefSeq,2021-03-10,False
+GCF_000230855.2,Cajanus cajan,3821,Magnoliopsida,Fabales,Fabaceae,Cajanus,chromosome,15960151,750455698,1.785315247215813e-05,0,48008,48095,3820,NCBI RefSeq,2025-08-12,False
+GCF_000231095.2,Oryza brachyantha,4533,Magnoliopsida,Poales,Poaceae,Oryza,chromosome,11392507,263195077,5.319248429613843e-06,10,29997,30090,1802,NCBI RefSeq,2021-03-10,False
+GCF_000263155.2,Setaria italica,4555,Magnoliopsida,Poales,Poaceae,Setaria,chromosome,126273,405732883,0.011889544087063775,25,35736,35844,3236,NCBI RefSeq,2015-10-30,False
+GCF_000309985.3,Brassica rapa,3711,Magnoliopsida,Brassicales,Brassicaceae,Brassica,chromosome,1386548,352829610,0.006063414008818602,207,60400,60607,7065,NCBI RefSeq,2020-01-23,False
+GCF_000346465.2,Prunus persica,3760,Magnoliopsida,Rosales,Rosaceae,Prunus,chromosome,255416,227411381,0.012191355541700033,0,32510,32595,2102,NCBI RefSeq,2017-02-02,False
+GCF_000390325.3,Nicotiana tomentosiformis,4098,Magnoliopsida,Solanales,Solanaceae,Nicotiana,chromosome,10611449,1741753706,5.4083421597184156e-05,18,59382,59502,8902,NCBI RefSeq,2023-11-13,False
+GCF_000393655.2,Nicotiana sylvestris,4096,Magnoliopsida,Solanales,Solanaceae,Nicotiana,chromosome,14974217,2321584986,3.0237962608925528e-05,62,58872,59072,6446,NCBI RefSeq,2023-11-13,False
+GCF_000442705.2,Elaeis guineensis,51953,Magnoliopsida,Arecales,Arecaceae,Elaeis,chromosome,239236,1841922575,0.06936449595336547,77,48608,48771,4566,NCBI RefSeq,2024-08-09,False
+GCF_000715075.1,Nicotiana tabacum,4097,Magnoliopsida,Solanales,Solanaceae,Nicotiana,chromosome,11819318,3995639705,3.5538739847407186e-05,1463,89662,91379,12930,NCBI RefSeq,2023-11-13,False
+GCF_000801105.2,Raphanus sativus,3726,Magnoliopsida,Brassicales,Brassicaceae,Raphanus,chromosome,184024,433430583,0.0006222680414778026,1,64944,65067,9890,NCBI RefSeq,2023-02-09,False
+GCF_001411555.2,Juglans regia,51240,Magnoliopsida,Fagales,Juglandaceae,Juglans,chromosome,1072962,572786133,0.0010542660955097372,0,45874,45959,1970,NCBI RefSeq,2020-07-08,False
+GCF_001540865.1,Ananas comosus,4615,Magnoliopsida,Poales,Bromeliaceae,Ananas,chromosome,114399,381896302,0.01775827355353654,0,35689,35775,4539,NCBI RefSeq,2016-03-14,False
+GCF_001625215.2,Daucus carota subsp. sativus,79200,Magnoliopsida,Apiales,Apiaceae,Daucus,chromosome,6076493,440713325,0.00012570529833655364,22,49179,49321,5727,NCBI RefSeq,2023-10-20,False
+GCF_001633185.2,Quercus lobata,97700,Magnoliopsida,Fagales,Fagaceae,Quercus,chromosome,965935,845947251,0.0022732717645536082,0,53234,53234,5847,NCBI RefSeq,2019-01-11,False
+GCF_001659605.2,Manihot esculenta,3983,Magnoliopsida,Malpighiales,Euphorbiaceae,Manihot,chromosome,3258867,639586700,0.0038655353527520253,0,49175,49290,2221,NCBI RefSeq,2021-08-13,False
+GCF_002127325.2,Helianthus annuus,4232,Magnoliopsida,Asterales,Asteraceae,Helianthus,chromosome,2005037,3009595538,0.020568556876960686,0,75584,75695,41818,NCBI RefSeq,2020-07-15,False
+GCF_002211085.1,Panicum hallii,206008,Magnoliopsida,Poales,Poaceae,Panicum,chromosome,1111465,535889049,0.013734186234509171,0,37612,37612,3057,NCBI RefSeq,2018-05-01,False
+GCF_002220235.1,Bathycoccus prasinos,41875,Mamiellophyceae,Mamiellales,Bathycoccaceae,Bathycoccus,chromosome,663424,14958006,0.0011948785152245955,0,7807,7900,0,Genoscope,2012-11-22,False
+GCF_002575655.3,Aegilops tauschii subsp. strangulata,200361,Magnoliopsida,Poales,Poaceae,Aegilops,chromosome,36601549,4122383441,0.00033254063325738326,7,57805,57892,15787,NCBI RefSeq,2024-10-03,False
+GCF_002870075.5,Lactuca sativa,4236,Magnoliopsida,Asterales,Asteraceae,Lactuca,complete genome,324639535,2601098885,0.0,9,49388,49518,11458,NCBI RefSeq,2025-12-23,False
+GCF_002878395.1,Capsicum annuum,4072,Magnoliopsida,Solanales,Solanaceae,Capsicum,chromosome,122789,3211819707,0.027331947621056174,334,50942,51555,9829,NCBI RefSeq,2018-01-30,False
+GCF_002994745.2,Rosa chinensis,74649,Magnoliopsida,Rosales,Rosaceae,Rosa,chromosome,22201688,515118979,6.406286963800412e-06,0,48188,48188,12367,NCBI RefSeq,2019-01-15,False
+GCF_003086295.3,Arachis hypogaea,3818,Magnoliopsida,Fabales,Fabaceae,Arachis,chromosome,1493114,2557413415,0.001478587301459,27,115541,115651,16122,NCBI RefSeq,2023-10-16,False
+GCF_003473485.1,Medicago truncatula,3880,Magnoliopsida,Fabales,Fabaceae,Medicago,chromosome,23305320,429612362,0.0013366933794144442,164,42416,42687,3644,NCBI RefSeq,2018-09-12,False
+GCF_003573695.1,Papaver somniferum,3469,Magnoliopsida,Ranunculales,Papaveraceae,Papaver,chromosome,1773300,2715377404,0.0019909829079508556,0,84094,84179,33477,NCBI RefSeq,2018-09-18,False
+GCF_003713205.1,Coffea eugenioides,49369,Magnoliopsida,Gentianales,Rubiaceae,Coffea,chromosome,204058,699903961,0.02081734182384487,0,38150,38150,1976,NCBI RefSeq,2018-11-08,False
+GCF_004193775.1,Glycine soja,3848,Magnoliopsida,Fabales,Fabaceae,Glycine,chromosome,3331191,1013211804,0.024253293243314822,0,69106,69277,6090,NCBI RefSeq,2019-02-21,False
+GCF_004353265.1,Vitis riparia,96939,Magnoliopsida,Vitales,Vitaceae,Vitis,chromosome,740110,500105807,0.012130768959457416,0,39822,39906,2360,NCBI RefSeq,2019-04-16,False
+GCF_004379255.2,Salvia splendens,180675,Magnoliopsida,Lamiales,Lamiaceae,Salvia,chromosome,4037669,806335713,4.2726959186056845e-05,2,79164,79253,9083,NCBI RefSeq,2021-05-20,False
+GCF_004785595.1,Juglans microcarpa x Juglans regia,2249226,Magnoliopsida,Fagales,Juglandaceae,Juglans,chromosome,11553270,527895757,0.008164869565337352,0,43487,43487,3548,NCBI RefSeq,2019-04-16,False
+GCF_005239225.2,Populus alba,43335,Magnoliopsida,Malpighiales,Salicaceae,Populus,chromosome,1180906,416395670,0.0014193231164003617,0,46460,46460,3030,NCBI RefSeq,2024-12-17,False
+GCF_005286985.2,Setaria viridis,4556,Magnoliopsida,Poales,Poaceae,Setaria,chromosome,21048138,397277387,0.0003523986126097167,5,36857,36947,2944,NCBI RefSeq,2024-04-23,False
+GCF_007655135.1,Punica granatum,22663,Magnoliopsida,Myrtales,Lythraceae,Punica,chromosome,4489929,320335647,5.8688441876730835e-05,0,36524,36608,2819,NCBI RefSeq,2019-10-22,False
+GCF_007990345.1,Gossypium hirsutum,3635,Magnoliopsida,Malvales,Malvaceae,Gossypium,chromosome,783933,2305241538,0.0012627743999986674,1082,110614,111813,16453,NCBI RefSeq,2021-02-25,False
+GCF_008831285.2,Nymphaea colorata,210225,Magnoliopsida,Nymphaeales,Nymphaeaceae,Nymphaea,chromosome,2136418,408118238,0.0016492867442008396,0,34493,34619,2680,NCBI RefSeq,2022-08-01,False
+GCF_009730915.1,Dioscorea cayenensis subsp. rotundata,55577,Magnoliopsida,Dioscoreales,Dioscoreaceae,Dioscorea,chromosome,139725,584153202,0.008126212410969558,0,33214,33298,3504,NCBI RefSeq,2019-11-25,False
+GCF_009905375.1,Apium graveolens,4045,Magnoliopsida,Apiales,Apiaceae,Apium,chromosome,790578,3332577507,0.0026584092887235178,0,61877,62101,9831,NCBI RefSeq,2020-01-28,False
+GCF_010389155.1,Erigeron canadensis,72917,Magnoliopsida,Asterales,Asteraceae,Erigeron,chromosome,1620735,426223753,0.00011777851339034306,0,34498,34584,3667,NCBI RefSeq,2020-02-11,False
+GCF_011075055.1,Mangifera indica,29780,Magnoliopsida,Sapindales,Anacardiaceae,Mangifera,chromosome,3579047,391961648,0.00021135741321298696,0,52078,52078,3403,NCBI RefSeq,2020-03-10,False
+GCF_012489685.1,Lotus japonicus,34305,Magnoliopsida,Fabales,Fabaceae,Lotus,chromosome,806161,553706387,0.0003519916052548977,0,44420,44420,8371,NCBI RefSeq,2022-11-15,False
+GCF_013401445.1,Tripterygium wilfordii,458696,Magnoliopsida,Celastrales,Celastraceae,Tripterygium,chromosome,4362171,348533228,0.00044510246810669507,0,48101,48101,3376,NCBI RefSeq,2020-07-13,False
+GCF_014529385.1,Adiantum capillus-veneris,13818,Polypodiopsida,Polypodiales,Pteridaceae,Adiantum,chromosome,16209944,4822565590,0.002564943238024475,0,47821,47908,1747,NCBI RefSeq,2022-07-05,False
+GCF_014633365.1,Diospyros lotus,55363,Magnoliopsida,Ericales,Ebenaceae,Diospyros,chromosome,2380091,630098508,0.0001012000491834586,0,41850,41937,1938,NCBI RefSeq,2020-09-21,False
+GCF_014773155.1,Arachis stenosperma,217475,Magnoliopsida,Fabales,Fabaceae,Arachis,chromosome,1268048,1328990366,0.06524726304900841,0,45936,45936,3720,NCBI RefSeq,2020-10-02,False
+GCF_015680905.1,Coptis chinensis,261450,Magnoliopsida,Ranunculales,Ranunculaceae,Coptis,chromosome,98746328,935659790,0.0,0,51295,51377,17826,NCBI RefSeq,2020-12-01,False
+GCF_016545825.1,Eucalyptus grandis,71139,Magnoliopsida,Myrtales,Myrtaceae,Eucalyptus,chromosome,614301,615891308,0.0002779711253856343,36,44953,45101,5270,NCBI RefSeq,2021-01-06,False
+GCF_016808095.1,Vigna angularis,3914,Magnoliopsida,Fabales,Fabaceae,Vigna,chromosome,16516761,447806493,7.145943727970838e-06,34,43500,43641,2941,NCBI RefSeq,2021-02-04,False
+GCF_016808335.1,Panicum virgatum,38727,Magnoliopsida,Poales,Poaceae,Panicum,chromosome,5460973,1129857985,0.004098850529431819,0,84751,84836,16800,NCBI RefSeq,2021-02-10,False
+GCF_017979445.1,Akebia trifoliata,155132,Magnoliopsida,Ranunculales,Lardizabalaceae,Akebia,chromosome,1566935,652796637,9.803972075306255e-05,0,43267,43352,5978,NCBI RefSeq,2021-04-16,False
+GCF_018446385.1,Zingiber officinale,94328,Magnoliopsida,Zingiberales,Zingiberaceae,Zingiber,chromosome,6396877,3090266393,2.1597814399143545e-05,0,101774,101860,13954,NCBI RefSeq,2021-05-21,False
+GCF_018687715.1,Carya illinoinensis,32201,Magnoliopsida,Fagales,Juglandaceae,Carya,chromosome,26032966,674272338,0.00026739195698699536,0,54401,54484,4822,NCBI RefSeq,2021-06-03,False
+GCF_018873765.1,Telopea speciosissima,54955,Magnoliopsida,Proteales,Proteaceae,Telopea,chromosome,12206888,823061212,1.9804116343169476e-05,0,39350,39350,3200,NCBI RefSeq,2021-06-14,False
+GCF_019175385.1,Lycium barbarum,112863,Magnoliopsida,Solanales,Solanaceae,Lycium,chromosome,2385424,1669658834,0.0005093381849528011,0,52072,52159,10188,NCBI RefSeq,2021-07-08,False
+GCF_019320115.1,Miscanthus floridulus,154761,Magnoliopsida,Poales,Poaceae,Miscanthus,chromosome,673655,2684453698,0.0043958355507459634,0,95314,95420,14511,NCBI RefSeq,2021-07-26,False
+GCF_019359855.2,Lolium perenne,4522,Magnoliopsida,Poales,Poaceae,Lolium,chromosome,118861474,2264761315,2.693440566803318e-06,2,50810,50896,21655,NCBI RefSeq,2024-03-25,False
+GCF_019578655.1,Ricinus communis,3988,Magnoliopsida,Malpighiales,Euphorbiaceae,Ricinus,chromosome,7311548,315619833,0.000522780835512271,89,33098,33187,1864,NCBI RefSeq,2021-08-12,False
+GCF_019914945.1,Typha latifolia,4733,Magnoliopsida,Poales,Typhaceae,Typha,chromosome,7014651,213846373,0.00013093511761363974,0,32738,32824,1557,NCBI RefSeq,2021-09-09,False
+GCF_020283565.1,Trifolium pratense,57577,Magnoliopsida,Fabales,Fabaceae,Trifolium,chromosome,3204466,413578898,0.00029462334898910925,0,47824,47931,8067,NCBI RefSeq,2021-10-13,False
+GCF_020379485.1,Brassica napus,3708,Magnoliopsida,Brassicales,Brassicaceae,Brassica,chromosome,1580367,1001499700,8.566852291613802e-05,578,119600,120350,15729,NCBI RefSeq,2021-10-08,False
+GCF_020520425.1,Spinacia oleracea,3562,Magnoliopsida,Caryophyllales,Amaranthaceae,Spinacia,chromosome,23783150,894256318,7.044960011137746e-06,148,40506,40779,10624,NCBI RefSeq,2021-10-20,False
+GCF_020921035.1,Rhodamnia argentea,178133,Magnoliopsida,Myrtales,Myrtaceae,Rhodamnia,chromosome,14585590,346714100,1.0383194684049357e-05,0,38931,38931,1832,NCBI RefSeq,2021-11-22,False
+GCF_022201045.2,Citrus sinensis,2711,Magnoliopsida,Sapindales,Rutaceae,Citrus,complete genome,32942340,298977511,0.0,123,40184,40427,3202,NCBI RefSeq,2022-02-11,False
+GCF_022539505.1,Lolium rigidum,89674,Magnoliopsida,Poales,Poaceae,Lolium,chromosome,113670,2438467165,0.0013089780522018701,0,54112,54112,14870,NCBI RefSeq,2022-03-14,False
+GCF_022965805.1,Primulina eburnea,1245227,Magnoliopsida,Lamiales,Gesneriaceae,Primulina,chromosome,1499987,812379215,0.0016853323850734014,0,52772,52860,4155,NCBI RefSeq,2022-04-13,False
+GCF_024323335.1,Lathyrus oleraceus,3888,Magnoliopsida,Fabales,Fabaceae,Lathyrus,chromosome,8969346,3796066963,0.002698186860198404,289,50807,51096,9846,NCBI RefSeq,2022-07-19,False
+GCF_025177605.1,Cucumis melo,3656,Magnoliopsida,Cucurbitales,Cucurbitaceae,Cucumis,chromosome,10465369,438252206,5.4534808205830565e-05,131,35598,35817,4585,NCBI RefSeq,2022-09-14,False
+GCF_025594145.1,Primulina tabacum,48773,Magnoliopsida,Lamiales,Gesneriaceae,Primulina,chromosome,3488787,800977396,0.0011461309702177624,0,51290,51377,4084,NCBI RefSeq,2022-10-06,False
+GCF_025698485.1,Gossypium arboreum,29729,Magnoliopsida,Malvales,Malvaceae,Gossypium,chromosome,11691474,1620504428,1.3884565578048402e-05,48,49006,49176,8547,NCBI RefSeq,2022-10-17,False
+GCF_025698545.1,Gossypium raimondii,29730,Magnoliopsida,Malvales,Malvaceae,Gossypium,chromosome,17043680,750205487,1.05304481730073e-05,10,50319,50451,5426,NCBI RefSeq,2022-10-17,False
+GCF_026168435.1,Sesamum indicum,4182,Magnoliopsida,Lamiales,Pedaliaceae,Sesamum,chromosome,13482096,309354609,4.2692106778985384e-05,34,38752,38873,3142,NCBI RefSeq,2022-11-14,False
+GCF_026212465.1,Amaranthus tricolor,29722,Magnoliopsida,Caryophyllales,Amaranthaceae,Amaranthus,chromosome,905879,520084113,0.0026361293600983826,0,35948,36036,1806,NCBI RefSeq,2022-11-18,False
+GCF_026745355.1,Beta vulgaris subsp. vulgaris,3555,Magnoliopsida,Caryophyllales,Amaranthaceae,Beta,chromosome,1287207,568751015,0.05976017115327692,25,36215,36445,4886,NCBI RefSeq,2022-12-09,False
+GCF_028751815.1,Salvia miltiorrhiza,226208,Magnoliopsida,Lamiales,Lamiaceae,Salvia,chromosome,1012308,530963680,0.004235688964638773,0,48962,49187,8659,NCBI RefSeq,2023-02-24,False
+GCF_029168945.1,Cannabis sativa,3483,Magnoliopsida,Rosales,Cannabaceae,Cannabis,chromosome,23500774,770269637,6.880707411283105e-06,6,39918,39959,3517,NCBI RefSeq,2023-03-14,False
+GCF_029339155.1,Prunus mume,102107,Magnoliopsida,Rosales,Rosaceae,Prunus,chromosome,2748054,237835974,0.00043937844322916586,47,34212,34378,2897,NCBI RefSeq,2023-03-22,False
+GCF_029641045.1,Salvia hispanica,49212,Magnoliopsida,Lamiales,Lamiaceae,Salvia,chromosome,22311575,366829132,2.04454863197423e-05,0,44972,44972,4168,NCBI RefSeq,2023-04-12,False
+GCF_029677425.1,Wolffia australiana,161112,Magnoliopsida,Alismatales,Araceae,Wolffia,chromosome,17683755,358772296,0.0011028415638870692,0,21203,21286,2077,NCBI RefSeq,2023-04-10,False
+GCF_029865625.1,Vigna umbellata,87088,Magnoliopsida,Fabales,Fabaceae,Vigna,chromosome,7526869,626889632,0.03460710449267723,0,46134,46134,3845,NCBI RefSeq,2023-04-26,False
+GCF_029867415.1,Vicia villosa,3911,Magnoliopsida,Fabales,Fabaceae,Vicia,chromosome,604666,2034988852,0.00017130364112682983,0,67148,67148,14708,NCBI RefSeq,2023-04-26,False
+GCF_029873635.1,Malania oleifera,397392,Magnoliopsida,Santalales,Ximeniaceae,Malania,chromosome,4952199,1494424960,3.814443784455612e-05,0,36577,36577,1643,NCBI RefSeq,2023-05-15,False
+GCF_029962835.1,Magnolia sinica,86752,Magnoliopsida,Magnoliales,Magnoliaceae,Magnolia,chromosome,44871976,1838578862,3.2731802396268606e-06,0,48288,48288,9287,NCBI RefSeq,2023-05-12,False
+GCF_030052815.1,Hevea brasiliensis,3981,Magnoliopsida,Malpighiales,Euphorbiaceae,Hevea,chromosome,3231751,1876490218,0.083227657944551,17,57924,58025,4280,NCBI RefSeq,2023-05-22,False
+GCF_030253575.1,Rhododendron vialii,182163,Magnoliopsida,Ericales,Ericaceae,Rhododendron,chromosome,35672969,532733691,9.29169692742704e-07,0,49606,49606,5439,NCBI RefSeq,2023-06-12,False
+GCF_030686135.1,Camelina sativa,90675,Magnoliopsida,Brassicales,Brassicaceae,Camelina,chromosome,19364442,679629983,0.004595917010918549,37,130175,130296,16343,NCBI RefSeq,2023-08-08,False
+GCF_030704535.1,Vitis vinifera,29760,Magnoliopsida,Vitales,Vitaceae,Vitis,complete genome,26899771,494873210,0.0,452,40023,40633,2268,NCBI RefSeq,2023-08-09,False
+GCF_031755915.1,Ziziphus jujuba,326968,Magnoliopsida,Rosales,Rhamnaceae,Ziziphus,complete genome,32197620,393332932,0.0,37,41075,41232,3243,NCBI RefSeq,2023-09-20,False
+GCF_033568475.1,Henckelia pumila,405737,Magnoliopsida,Lamiales,Gesneriaceae,Henckelia,chromosome,5299851,884533598,4.443019472510912e-05,0,41103,41190,4067,NCBI RefSeq,2023-11-13,False
+GCF_034140825.1,Oryza sativa Japonica Group,39947,Magnoliopsida,Poales,Poaceae,Oryza,complete genome,31111469,385710679,0.0,4729,38041,42933,6551,NCBI RefSeq,2023-12-06,False
+GCF_036512215.1,Solanum lycopersicum,4081,Magnoliopsida,Solanales,Solanaceae,Solanum,chromosome,20171672,832773323,6.936941710844469e-05,2779,41486,44391,5503,NCBI RefSeq,2024-09-03,False
+GCF_036785885.1,Coffea arabica,13443,Magnoliopsida,Gentianales,Rubiaceae,Coffea,chromosome,30060613,1198133039,4.418207183753964e-05,12,84624,84721,10672,NCBI RefSeq,2024-02-23,False
+GCF_036884655.1,Musa acuminata AAA Group,214697,Magnoliopsida,Zingiberales,Musaceae,Musa,chromosome,44830321,1533734047,0.0001427887712529552,13,152213,152226,11211,NCBI RefSeq,2024-02-28,False
+GCF_037176805.1,Vigna unguiculata,3917,Magnoliopsida,Fabales,Fabaceae,Vigna,chromosome,25326544,593269501,8.933545363576378e-06,15,41725,41824,3708,NCBI RefSeq,2024-03-15,False
+GCF_040712315.1,Castanea sativa,21020,Magnoliopsida,Fagales,Fagaceae,Castanea,chromosome,25027151,715869006,1.7600985507626454e-05,0,42580,42663,4039,NCBI RefSeq,2024-07-15,False
+GCF_041138505.1,Cibotium barometz,29588,Polypodiopsida,Cyatheales,Cibotiaceae,Cibotium,chromosome,10013670,3489721001,2.909602228107211e-05,0,53754,53841,2939,NCBI RefSeq,2024-08-12,False
+GCF_041222555.1,Hakea prostrata,1136207,Magnoliopsida,Proteales,Proteaceae,Hakea,chromosome,1180684,712398667,0.00012114003576590981,0,34200,34200,1706,NCBI RefSeq,2025-02-18,False
+GCF_041283825.1,Pyrus communis,23211,Magnoliopsida,Rosales,Rosaceae,Pyrus,chromosome,30472489,510710511,0.0,0,55901,56023,6967,NCBI RefSeq,2024-08-15,False
+GCF_041381405.1,Jatropha curcas,180498,Magnoliopsida,Malpighiales,Euphorbiaceae,Jatropha,chromosome,548190,349238647,0.00014548790758539543,215,33504,33803,3124,NCBI RefSeq,2024-08-21,False
+GCF_042453785.1,Malus domestica,3750,Magnoliopsida,Rosales,Rosaceae,Malus,complete genome,37717778,650775246,0.0,703,60422,61242,10527,NCBI RefSeq,2024-09-27,False
+GCF_044706935.1,Curcuma longa,136217,Magnoliopsida,Zingiberales,Zingiberaceae,Curcuma,chromosome,134326,368886077,0.001164058571936799,0,37378,37464,1933,NCBI RefSeq,2024-11-13,False
+GCF_047325235.1,Durio zibethinus,66656,Magnoliopsida,Malvales,Malvaceae,Durio,chromosome,25619816,817618165,0.00010934199339862616,0,66246,66329,3503,NCBI RefSeq,2025-01-30,False
+GCF_047967505.1,Dipteris shenzhenensis,2909684,Polypodiopsida,Gleicheniales,Dipteridaceae,Dipteris,chromosome,4426971,1899286052,3.669800024419523e-05,0,32820,32820,1050,NCBI RefSeq,2025-02-24,False
+GCF_048544455.1,Silene latifolia,37657,Magnoliopsida,Caryophyllales,Caryophyllaceae,Silene,chromosome,18543043,2716323241,0.014344743442851526,0,58891,59002,12748,NCBI RefSeq,2025-03-12,False
+GCF_048772165.1,Typha angustifolia,59011,Magnoliopsida,Poales,Typhaceae,Typha,complete genome,13732300,206997856,0.0,0,31675,31675,898,NCBI RefSeq,2025-03-21,False
+GCF_051521515.1,Lactuca serriola,75943,Magnoliopsida,Asterales,Asteraceae,Lactuca,chromosome,163996312,2552029383,7.054777707471427e-05,0,43210,43334,11053,NCBI RefSeq,2025-07-23,False
+GCF_051527215.1,Medicago sativa,3879,Magnoliopsida,Fabales,Fabaceae,Medicago,complete genome,101581825,775573634,0.0,0,58759,58868,15915,NCBI RefSeq,2025-07-24,False
+GCF_051530095.1,Phoenix dactylifera,42345,Magnoliopsida,Arecales,Arecaceae,Phoenix,chromosome,35867188,673116414,1.485627120212385e-07,2,54401,54403,4217,NCBI RefSeq,2025-07-24,False
+GCF_052625555.1,Lactuca saligna,75948,Magnoliopsida,Asterales,Asteraceae,Lactuca,chromosome,140534234,2155816994,3.942820760549637e-06,0,41053,41179,9623,NCBI RefSeq,2025-09-15,False
+GCF_052849685.1,Lactuca virosa,75947,Magnoliopsida,Asterales,Asteraceae,Lactuca,chromosome,98988225,3378627238,6.363531246722509e-06,0,47140,47227,14609,NCBI RefSeq,2025-09-25,False
+GCF_053477565.2,Lygodium microphyllum,148566,Polypodiopsida,Schizaeales,Lygodiaceae,Lygodium,chromosome,17196903,4747871386,1.6259918124039707e-05,0,41091,41180,1969,NCBI RefSeq,2025-11-14,False
+GCF_053813885.1,Theobroma cacao,3641,Magnoliopsida,Malvales,Malvaceae,Theobroma,chromosome,41108082,417693076,3.0481711887464513e-05,6,31334,31421,2542,NCBI RefSeq,2025-12-03,False
+GCF_054855325.1,Carica papaya,3649,Magnoliopsida,Brassicales,Caricaceae,Carica,chromosome,35629655,322118794,6.208889506975623e-07,3,33100,33226,2710,NCBI RefSeq,2026-01-30,False
+GCF_054948205.1,Urtica dioica subsp. dioica,1435599,Magnoliopsida,Rosales,Urticaceae,Urtica,chromosome,11166129,533953390,9.439026129232087e-05,0,30210,30210,3145,NCBI RefSeq,2026-02-06,False
+GCF_054954075.1,Amborella trichopoda,13333,Magnoliopsida,Amborellales,Amborellaceae,Amborella,chromosome,44529233,700343102,0.00027129559705441064,15,51666,51765,6459,NCBI RefSeq,2026-02-09,False
+GCF_055504915.1,Nelumbo nucifera,4432,Magnoliopsida,Proteales,Nelumbonaceae,Nelumbo,complete genome,111386608,815220684,0.0,26,46756,46910,4798,NCBI RefSeq,2026-02-24,False
+GCF_055761805.1,Camellia sinensis,4442,Magnoliopsida,Ericales,Theaceae,Camellia,chromosome,179933996,3174309980,1.4374777601577904e-06,5,89489,89613,18376,NCBI RefSeq,2026-03-10,False
+GCF_056151865.1,Erythranthe guttata,4155,Magnoliopsida,Lamiales,Phrymaceae,Erythranthe,complete genome,19708811,276081157,0.0,4,35672,35804,3719,NCBI RefSeq,2026-03-19,False
+GCF_056163025.1,Triticum urartu,4572,Magnoliopsida,Poales,Poaceae,Triticum,chromosome,224407261,4879997709,0.0005014649895197509,1,63780,63841,14647,NCBI RefSeq,2026-03-20,False
+GCF_056320005.1,Nelumbo lutea,4431,Magnoliopsida,Proteales,Nelumbonaceae,Nelumbo,complete genome,115282544,838457245,0.0,0,46026,46111,6075,NCBI RefSeq,2026-03-25,False
+GCF_057944985.1,Cucurbita pepo subsp. pepo,3664,Magnoliopsida,Cucurbitales,Cucurbitaceae,Cucurbita,chromosome,7664923,333203145,9.303633673685141e-05,0,42519,42641,2620,NCBI RefSeq,2026-06-04,False
+GCF_059453495.1,Arachis ipaensis,130454,Magnoliopsida,Fabales,Fabaceae,Arachis,complete genome,151303025,1485213272,0.0,2,56544,56546,3648,NCBI RefSeq,2026-07-16,False
+GCF_902167145.1,Zea mays,4577,Magnoliopsida,Poales,Poaceae,Zea,chromosome,47037903,2182075994,0.0017450748784507697,20596,36475,57345,7804,NCBI RefSeq,2020-03-21,False
+GCF_902201215.1,Prunus dulcis,3755,Magnoliopsida,Rosales,Rosaceae,Prunus,chromosome,115182,227599157,0.01718430354291689,0,33240,33326,1875,NCBI RefSeq,2019-10-10,False
+GCF_904849725.1,Hordeum vulgare subsp. vulgare,112509,Magnoliopsida,Poales,Poaceae,Hordeum,chromosome,69630691,4225577519,0.00031375450906734326,0,40201,40284,5347,NCBI RefSeq,2021-04-01,False
+GCF_907164915.1,Impatiens glandulifera,253017,Magnoliopsida,Ericales,Balsaminaceae,Impatiens,chromosome,1916592,653879104,0.0004700180784489305,0,36692,36777,1429,NCBI RefSeq,2021-05-17,False
+GCF_916048215.3,Malus sylvestris,3752,Magnoliopsida,Rosales,Rosaceae,Malus,chromosome,8322097,640969901,6.193738573068153e-05,0,51311,51311,7313,NCBI RefSeq,2022-10-25,False
+GCF_932294415.1,Quercus robur,38942,Magnoliopsida,Fagales,Fagaceae,Quercus,chromosome,15951894,789187406,2.8671263413437842e-05,0,53671,53760,6500,NCBI RefSeq,2022-03-11,False
+GCF_933775445.1,Argentina anserina,57926,Magnoliopsida,Rosales,Rosaceae,Argentina,chromosome,18728460,236973942,1.4347569067374444e-05,0,25318,25318,1255,NCBI RefSeq,2022-03-28,False
+GCF_937616625.2,Mercurialis annua,3986,Magnoliopsida,Malpighiales,Euphorbiaceae,Mercurialis,chromosome,35553452,453168992,6.6200469426291875e-06,0,33382,33382,3327,NCBI RefSeq,2022-10-31,False
+GCF_947179165.1,Solanum dulcamara,45834,Magnoliopsida,Solanales,Solanaceae,Solanum,chromosome,44229464,946304905,1.4688711774124563e-05,0,36107,36107,3162,NCBI RefSeq,2022-12-02,False
+GCF_948465745.1,Chenopodium album,3559,Magnoliopsida,Caryophyllales,Amaranthaceae,Chenopodium,chromosome,31541381,1593843283,8.298180969923408e-06,0,77290,77290,8872,NCBI RefSeq,2023-02-03,False
+GCF_951802175.1,Populus nigra,3691,Magnoliopsida,Malpighiales,Salicaceae,Populus,chromosome,3535101,413224811,0.00013406745801625153,0,44423,44423,2899,NCBI RefSeq,2023-05-27,False
+GCF_958298935.1,Phragmites australis,29695,Magnoliopsida,Poales,Poaceae,Phragmites,chromosome,30881264,848669966,1.3699082641926985e-05,0,55965,55965,3515,NCBI RefSeq,2023-07-06,False
+GCF_958449725.1,Rosa rugosa,74645,Magnoliopsida,Rosales,Rosaceae,Rosa,chromosome,653714,417128682,0.0004861809047214116,0,42829,42829,14163,NCBI RefSeq,2023-07-18,False
+GCF_958979055.1,Alnus glutinosa,3517,Magnoliopsida,Fagales,Betulaceae,Alnus,chromosome,24382369,456761304,4.9259864622897e-05,0,35115,35115,3094,NCBI RefSeq,2023-07-19,False
+GCF_963169125.1,Humulus lupulus,3486,Magnoliopsida,Rosales,Cannabaceae,Humulus,chromosome,29235848,2488098718,1.014871307847276e-05,0,47669,47669,8847,NCBI RefSeq,2023-08-19,False
+GCF_963576675.1,Euphorbia lathyris,212925,Magnoliopsida,Malpighiales,Euphorbiaceae,Euphorbia,chromosome,67695088,1020389306,4.7040869320946754e-06,0,35425,35425,6864,NCBI RefSeq,2023-11-03,False
+GCF_963921425.1,Dryas octopetala,57948,Magnoliopsida,Rosales,Rosaceae,Dryas,chromosome,842877,229579301,0.0003815675002860619,0,30373,30373,1866,NCBI RefSeq,2024-01-10,False
+GCF_964058835.1,Carex rostrata,241230,Magnoliopsida,Poales,Cyperaceae,Carex,chromosome,6594078,380999594,2.4147007358754635e-05,0,34855,34855,4829,NCBI RefSeq,2024-11-21,False
+GCF_965113065.1,Corylus avellana,13451,Magnoliopsida,Fagales,Betulaceae,Corylus,chromosome,2438761,361861227,0.00014765605158351125,6,33551,33557,1070,NCBI RefSeq,2025-10-26,False
+GCF_965620075.1,Prunus avium,42229,Magnoliopsida,Rosales,Rosaceae,Prunus,chromosome,5220769,355749846,6.633874972916676e-05,6,34527,34533,3042,NCBI RefSeq,2025-07-08,False
+GCF_984573655.1,Nuphar pumila,38861,Magnoliopsida,Nymphaeales,Nymphaeaceae,Nuphar,chromosome,82605489,2130904642,8.412389577050483e-06,0,40435,40435,2128,NCBI RefSeq,2026-06-15,False
