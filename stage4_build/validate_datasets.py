@@ -11,12 +11,12 @@ def err(m): errors.append(m); print("ERROR:", m)
 
 # ---- gene finding
 files = sorted(glob.glob(str(root / "gene_finding/data/**/*.parquet"), recursive=True))
-chroms = {"train": set(), "validation": set()}
+chroms = {}
 rng = np.random.default_rng(0)
 for f in files:
-    split = "validation" if "validation" in Path(f).parts else "train"
+    split = Path(f).relative_to(root / "gene_finding" / "data").parts[0]      # train | validation | validation-species | test-species
     m = json.loads(pq.read_table(f, columns=["metadata"]).column(0)[0].as_py())
-    chroms[split].add((m["genome"], m["chrom"]))
+    chroms.setdefault(split, set()).add((m["genome"], m["chrom"]))
     if m["split"] != split: err(f"{f}: split в metadata != папка")
 for f in rng.choice(files, min(a.sample, len(files)), replace=False) if files else []:
     t = pq.read_table(f).to_pydict(); dna, T, m = t["dna_sequence"][0], np.asarray(t["targets"][0], np.float32), json.loads(t["metadata"][0])
@@ -29,12 +29,16 @@ for f in rng.choice(files, min(a.sample, len(files)), replace=False) if files el
         if not set(np.unique(T[:, b])) <= {0.0, 1.0}: err(f"{f}: канал {b} (тело) не бинарный")
     for ch in (0, 1, 2, 3):
         if T[:, ch].max() > 0 and abs(T[:, ch].max() - 1) > 1e-6: err(f"{f}: канал {ch} не достигает 1.0")
-leak = chroms["train"] & chroms["validation"]
-if leak: err(f"утечка: хромосомы и в train, и в validation: {leak}")
-print(f"gene_finding: {len(files)} блоков, train chroms={len(chroms['train'])}, val chroms={len(chroms['validation'])}")
+names = sorted(chroms)
+for i, x in enumerate(names):
+    for y in names[i + 1:]:
+        if chroms[x] & chroms[y]: err(f"утечка: хромосомы и в {x}, и в {y}: {sorted(chroms[x] & chroms[y])[:3]}")
+print(f"gene_finding: {len(files)} блоков; хромосом по наборам: {{{', '.join(f'{k}: {len(v)}' for k, v in sorted(chroms.items()))}}}")
 
 # ---- segmentation
-for f in sorted(glob.glob(str(root / "gene_segmentation/data/*.parquet"))):
+seg_files = sorted(glob.glob(str(root / "gene_segmentation/data/**/*.parquet"), recursive=True))
+print(f"segmentation: {len(seg_files)} файлов")
+for f in seg_files:
     pf = pq.ParquetFile(f); n = 0; genes_rep = {}
     for batch in pf.iter_batches(batch_size=500):
         d = batch.to_pydict()
@@ -54,5 +58,5 @@ for f in sorted(glob.glob(str(root / "gene_segmentation/data/*.parquet"))):
             genes_rep.setdefault((p[1], p[2]), 0); genes_rep[(p[1], p[2])] += st
     bad = [g for g, c in genes_rep.items() if c != 1]
     if bad: err(f"{f}: у {len(bad)} генов число status=1 != 1, напр. {bad[:3]}")
-    print(f"{Path(f).name}: {n} транскриптов, генов {len(genes_rep)}")
+    print(f"{Path(f).relative_to(root / 'gene_segmentation' / 'data')}: {n} транскриптов, генов {len(genes_rep)}")
 print("OK" if not errors else f"{len(errors)} ошибок"); sys.exit(1 if errors else 0)

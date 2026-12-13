@@ -52,7 +52,7 @@ REPORT_DIR = REPO_ROOT / "reports" / "stage2"
 GROUPS = ["plants", "insects"]
 
 # Версия правил подсчёта. Кэш старой версии пересчитывается, если в аннотации есть тип lncRNA
-CACHE_VERSION = 2
+CACHE_VERSION = 4   # 4: transcript у protein_coding считается mRNA только с префиксом NM_/XM_; 3: классификация по gene_biotype
 
 # Запасной источник аннотаций: файлы *_genomic.gff.gz на FTP NCBI (по HTTPS)
 FTP_BASE = os.environ.get("STAGE2_FTP_BASE", "https://ftp.ncbi.nlm.nih.gov/genomes/all")
@@ -83,16 +83,27 @@ RE_ID = re.compile(r"(?:^|;)ID=([^;]+)")
 # --------------------------------------------------------------------------
 # 1. Разбор GFF3
 # --------------------------------------------------------------------------
-def classify(ftype: str, attrs: str):
-    """Возвращает 'mrna', 'lncrna' или None (если это не интересующий нас транскрипт)."""
+def classify(ftype: str, gene_biotype: str = "", tid: str = ""):
+    """Возвращает 'mrna', 'lncrna' или None. Учитывается gene_biotype родительского гена (замечание руководителя):
+    mRNA - тип mRNA у гена protein_coding; lncRNA - тип lnc_RNA/lncRNA у гена lncRNA; тип `transcript` определяется
+    по gene_biotype. НО: Gnomon записывает некодирующие варианты (XR_) белок-кодирующих генов типом `transcript`;
+    поэтому `transcript` у гена protein_coding считается mRNA только с префиксом NM_/XM_.
+    ncRNA, misc_RNA, транскрипты псевдогенов в mRNA/lncRNA не входят."""
+    bt = gene_biotype or ""
     if ftype == "mRNA":
-        return "mrna"
-    if ftype in ("lnc_RNA", "lncRNA"):  # в новых релизах NCBI встречается и тип lncRNA
-        return "lncrna"
-    # В некоторых аннотациях lncRNA записаны как ncRNA с указанием класса
-    if ftype == "ncRNA" and "ncrna_class=lncrna" in attrs.lower():
-        return "lncrna"
+        return "mrna" if bt in ("", "protein_coding") else None
+    if ftype in ("lnc_RNA", "lncRNA"):
+        return "lncrna" if bt in ("", "lncRNA") else None
+    if ftype == "transcript":
+        if bt == "lncRNA":
+            return "lncrna"
+        if bt == "protein_coding" and tid[:3] in ("NM_", "XM_"):
+            return "mrna"
     return None
+
+
+RE_PARENT = re.compile(r"(?:^|;)Parent=([^;,]+)")
+RE_GENE_BT = re.compile(r"(?:^|;)(?:gene_biotype|gene_type)=([^;]+)")
 
 
 def transcript_status(tid: str) -> str:
@@ -121,6 +132,7 @@ def parse_gff(handle):
     counts = Counter()
     types = Counter()
     seen = set()
+    gene_bt = {}
     for line in handle:
         if not line or line[0] == "#":
             continue
@@ -137,13 +149,18 @@ def parse_gff(handle):
         attrs = cols[8]
 
         if ftype in ("gene", "pseudogene"):
+            m_id, m_bt = RE_ID.search(attrs), RE_GENE_BT.search(attrs)
+            gene_bt[m_id.group(1) if m_id else ""] = m_bt.group(1) if m_bt else ""
             counts["genes_total"] += 1
             if ftype == "pseudogene" or "pseudo=true" in attrs:
                 counts["pseudogenes"] += 1
             continue
 
-        biotype = classify(ftype, attrs)
+        m_par = RE_PARENT.search(attrs)
+        biotype = classify(ftype, gene_bt.get(m_par.group(1) if m_par else "", ""), get_transcript_id(attrs))
         if biotype is None:
+            if ftype in ("mRNA", "lnc_RNA", "lncRNA", "transcript"):
+                counts["excluded_by_gene_biotype"] += 1      # mRNA/lncRNA-подобный признак, но ген другого типа
             if ftype in OTHER_RNA_TYPES:
                 counts["other_noncoding_rna"] += 1
             continue
@@ -273,11 +290,10 @@ def process_assembly(meta: dict, keep_gff: bool) -> dict:
     cache_file = CACHE_DIR / f"{accession}.json"
     if cache_file.exists():
         cached = json.loads(cache_file.read_text())
-        stale = (cached.get("cache_version", 1) < CACHE_VERSION
-                 and cached.get("feature_types", {}).get("lncRNA", 0) > 0)
+        stale = cached.get("cache_version", 1) < CACHE_VERSION
         if not stale:
             return cached
-        print(f"  [{accession}] кэш старой версии (тип lncRNA не учитывался), пересчитываю")
+        print(f"  [{accession}] кэш старой версии (правила классификации обновлены), пересчитываю")
 
     path = fetch_annotation(meta, GFF_DIR if keep_gff else TMP_DIR)
     try:
@@ -442,12 +458,17 @@ def top_tables(df: pd.DataFrame, group: str) -> None:
 # main
 # --------------------------------------------------------------------------
 def main() -> None:
+    global REPORT_DIR
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--limit", type=int, default=None, help="обработать только первые N сборок каждой группы (для проверки)")
     parser.add_argument("--workers", type=int, default=4, help="сколько сборок обрабатывать параллельно (по умолчанию 4)")
     parser.add_argument("--keep-gff", action="store_true", help="не удалять скачанные GFF3 (data/gff/)")
     parser.add_argument("--only", nargs="*", default=None, help="обработать только эти accession (GCF_...)")
+    parser.add_argument("--selected", action="store_true",
+                        help="только виды, выбранные на этапе 3; результаты пишутся в reports/stage2_selected/")
     args = parser.parse_args()
+    if args.selected:
+        REPORT_DIR = Path("reports/stage2_selected")
 
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -457,6 +478,9 @@ def main() -> None:
         targets = load_targets(group)
         if args.only:
             targets = [t for t in targets if t["accession"] in set(args.only)]
+        if args.selected:
+            sel = set(pd.read_csv(f"reports/stage3/{group}_selected_species.csv")["accession"])
+            targets = [t for t in targets if t["accession"] in sel]
         if args.limit:
             targets = targets[: args.limit]
         print(f"[{group}] сборок с RefSeq-аннотацией к обработке: {len(targets)}")

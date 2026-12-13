@@ -19,6 +19,14 @@ def write_gene_finding_block(path, dna, targets, meta):
     pq.write_table(tbl, path, compression="zstd")
 
 
+def labels_array(M):
+    """(L, 5) -> list<list<double>> с одной строкой: ровно как в эталонном датасете сегментации (val-human)."""
+    L, C = M.shape
+    inner = pa.ListArray.from_arrays(pa.array(np.arange(0, L * C + 1, C, dtype=np.int32)),
+                                     pa.array(M.reshape(-1).astype(np.float64)))
+    return pa.ListArray.from_arrays(pa.array([0, L], type=pa.int32()), inner)
+
+
 class SegWriter:
     """Пакетная запись сегментационного датасета: dna_sequence, labels, metadata, status."""
     def __init__(self, path, batch=2000):
@@ -33,10 +41,10 @@ class SegWriter:
         if not self.buf:
             return
         dna, lab, md, st = zip(*self.buf)
-        arrs = [nested_array(l) for l in lab]
+        arrs = [labels_array(l) for l in lab]
         labels = pa.concat_arrays(arrs)
-        tbl = pa.table({"dna_sequence": pa.array(dna, type=pa.large_string()), "labels": labels,
-                        "metadata": pa.array(md, type=pa.large_string()), "status": pa.array(st, type=pa.int64())})
+        tbl = pa.table({"dna_sequence": pa.array(dna, type=pa.string()), "labels": labels,
+                        "metadata": pa.array(md, type=pa.string()), "status": pa.array(st, type=pa.int64())})
         if self.w is None:
             self.w = pq.ParquetWriter(self.path, tbl.schema, compression="zstd")
         self.w.write_table(tbl)
