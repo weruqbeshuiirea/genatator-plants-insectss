@@ -52,7 +52,7 @@ REPORT_DIR = REPO_ROOT / "reports" / "stage2"
 GROUPS = ["plants", "insects"]
 
 # Версия правил подсчёта. Кэш старой версии пересчитывается, если в аннотации есть тип lncRNA
-CACHE_VERSION = 3   # 3: тип транскрипта определяется с учётом gene_biotype гена; ncRNA не считается lncRNA
+CACHE_VERSION = 4   # 4: transcript у protein_coding считается mRNA только с префиксом NM_/XM_; 3: классификация по gene_biotype
 
 # Запасной источник аннотаций: файлы *_genomic.gff.gz на FTP NCBI (по HTTPS)
 FTP_BASE = os.environ.get("STAGE2_FTP_BASE", "https://ftp.ncbi.nlm.nih.gov/genomes/all")
@@ -83,17 +83,22 @@ RE_ID = re.compile(r"(?:^|;)ID=([^;]+)")
 # --------------------------------------------------------------------------
 # 1. Разбор GFF3
 # --------------------------------------------------------------------------
-def classify(ftype: str, gene_biotype: str = ""):
+def classify(ftype: str, gene_biotype: str = "", tid: str = ""):
     """Возвращает 'mrna', 'lncrna' или None. Учитывается gene_biotype родительского гена (замечание руководителя):
     mRNA - тип mRNA у гена protein_coding; lncRNA - тип lnc_RNA/lncRNA у гена lncRNA; тип `transcript` определяется
-    по gene_biotype. ncRNA, misc_RNA, транскрипты псевдогенов в mRNA/lncRNA не входят."""
+    по gene_biotype. НО: Gnomon записывает некодирующие варианты (XR_) белок-кодирующих генов типом `transcript`;
+    поэтому `transcript` у гена protein_coding считается mRNA только с префиксом NM_/XM_.
+    ncRNA, misc_RNA, транскрипты псевдогенов в mRNA/lncRNA не входят."""
     bt = gene_biotype or ""
     if ftype == "mRNA":
         return "mrna" if bt in ("", "protein_coding") else None
     if ftype in ("lnc_RNA", "lncRNA"):
         return "lncrna" if bt in ("", "lncRNA") else None
     if ftype == "transcript":
-        return {"lncRNA": "lncrna", "protein_coding": "mrna"}.get(bt)
+        if bt == "lncRNA":
+            return "lncrna"
+        if bt == "protein_coding" and tid[:3] in ("NM_", "XM_"):
+            return "mrna"
     return None
 
 
@@ -152,7 +157,7 @@ def parse_gff(handle):
             continue
 
         m_par = RE_PARENT.search(attrs)
-        biotype = classify(ftype, gene_bt.get(m_par.group(1) if m_par else "", ""))
+        biotype = classify(ftype, gene_bt.get(m_par.group(1) if m_par else "", ""), get_transcript_id(attrs))
         if biotype is None:
             if ftype in ("mRNA", "lnc_RNA", "lncRNA", "transcript"):
                 counts["excluded_by_gene_biotype"] += 1      # mRNA/lncRNA-подобный признак, но ген другого типа
