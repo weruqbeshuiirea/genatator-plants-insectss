@@ -30,16 +30,22 @@ chr2\tGnomon\texon\t10\t30\t.\t-\t.\tParent=rna-XM_4
 chr2\tGnomon\texon\t41\t60\t.\t-\t.\tParent=rna-XM_4
 chr2\tGnomon\tCDS\t15\t30\t.\t-\t0\tParent=rna-XM_4
 chr2\tGnomon\tCDS\t41\t55\t.\t-\t0\tParent=rna-XM_4
+chr4\tRefSeq\tgene\t10\t90\t.\t+\t.\tID=gene-H;gene_biotype=lncRNA
+chr4\tRefSeq\ttranscript\t10\t90\t.\t+\t.\tID=rna-NR_7;Parent=gene-H;transcript_id=NR_7
+chr4\tRefSeq\texon\t10\t90\t.\t+\t.\tParent=rna-NR_7
+chr4\tRefSeq\tgene\t200\t260\t.\t+\t.\tID=gene-I;gene_biotype=pseudogene
+chr4\tRefSeq\tmRNA\t200\t260\t.\t+\t.\tID=rna-XM_8;Parent=gene-I;transcript_id=XM_8
+chr4\tRefSeq\texon\t200\t260\t.\t+\t.\tParent=rna-XM_8
 """
 p = tempfile.mktemp(suffix=".gff"); open(p, "w").write(GFF)
 tx = {t.tid: t for t in parse_gff3(p)}
-assert set(tx) == {"XM_1", "NM_2", "XR_3", "XM_4", "XR_5", "CR1"}, tx.keys()   # tRNA и snoRNA отфильтрованы; lncRNA и ncRNA(lncRNA) учтены
-assert tx["XR_5"].ttype == "lnc_RNA" and tx["CR1"].ttype == "lnc_RNA" and tx["CR1"].status == "other"
-assert count_categories(list(tx.values())) == {("mRNA", "predicted"): 2, ("mRNA", "known"): 1, ("lnc_RNA", "predicted"): 2, ("lnc_RNA", "other"): 1}
+assert set(tx) == {"XM_1", "NM_2", "XR_3", "XM_4", "XR_5", "NR_7"}, tx.keys()   # tRNA, ncRNA и mRNA гена-псевдогена отфильтрованы; transcript гена lncRNA учтён
+assert tx["XR_5"].ttype == "lnc_RNA" and tx["NR_7"].ttype == "lnc_RNA" and tx["NR_7"].status == "known"
+assert count_categories(list(tx.values())) == {("mRNA", "predicted"): 2, ("mRNA", "known"): 1, ("lnc_RNA", "predicted"): 2, ("lnc_RNA", "known"): 1}
 assert tx["NM_2"].status == "known" and tx["XR_3"].status == "predicted"
 
 # representative: у гена A самая длинная CDS у XM_1 (110) против NM_2 (30)
-rep = mark_representative(list(tx.values())); assert rep == {"rna-XM_1", "rna-XR_3", "rna-XM_4", "rna-XR_5", "rna-n1"}, rep
+rep = mark_representative(list(tx.values())); assert rep == {"rna-XM_1", "rna-XR_3", "rna-XM_4", "rna-XR_5", "rna-NR_7"}, rep
 
 # --- segmentation (+)
 lab = segmentation_labels(tx["XM_1"]); off = 101

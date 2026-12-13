@@ -10,19 +10,22 @@ from urllib.parse import unquote
 
 import numpy as np
 
-def tx_class(ftype, attrs=""):
-    """mRNA | lnc_RNA | None. В релизах NCBI lncRNA бывает типом `lnc_RNA` или `lncRNA`,
-    а в перенесённых аннотациях - `ncRNA` с ncrna_class=lncRNA (как на этапе 2)."""
+def tx_class(ftype, gene_biotype=None):
+    """mRNA | lnc_RNA | None. Класс определяется типом признака И gene_biotype родительского гена (замечание руководителя):
+    mRNA - тип `mRNA`, ген protein_coding; lnc_RNA - тип `lnc_RNA`/`lncRNA`, ген lncRNA; в новых/перенесённых аннотациях
+    тип может быть просто `transcript` - тогда решает gene_biotype (lncRNA -> lnc_RNA, protein_coding -> mRNA).
+    ncRNA, misc_RNA, pseudogene-транскрипты и прочее в датасеты не входят. gene_biotype=None - у гена нет атрибута."""
+    bt = gene_biotype or ""
     if ftype == "mRNA":
-        return "mRNA"
+        return "mRNA" if bt in ("", "protein_coding") else None
     if ftype in ("lnc_RNA", "lncRNA"):
-        return "lnc_RNA"
-    if ftype == "ncRNA" and "ncrna_class=lncrna" in attrs.lower():
-        return "lnc_RNA"
+        return "lnc_RNA" if bt in ("", "lncRNA") else None
+    if ftype == "transcript":
+        return {"lncRNA": "lnc_RNA", "protein_coding": "mRNA"}.get(bt)
     return None
 
 
-TX_TYPES = {"mRNA", "lnc_RNA", "lncRNA", "ncRNA"}   # типы, которые парсер просматривает
+TX_TYPES = {"mRNA", "lnc_RNA", "lncRNA", "transcript"}   # типы, которые парсер просматривает
 KNOWN_PREFIX = ("NM_", "NR_")           # curated RefSeq
 PREDICTED_PREFIX = ("XM_", "XR_")       # модели Gnomon / EGAP
 
@@ -79,6 +82,7 @@ class Transcript:
 def parse_gff3(path, tx_types=TX_TYPES):
     """Возвращает список Transcript (только типы из tx_types, только с экзонами)."""
     tx, exons, cds = {}, defaultdict(list), defaultdict(list)
+    gene_bt, generic = {}, set()          # ID гена -> gene_biotype; транскрипты типа `transcript`
     with open_text(path) as fh:
         for line in fh:
             if not line.strip() or line[0] == "#":
@@ -87,13 +91,19 @@ def parse_gff3(path, tx_types=TX_TYPES):
             if len(f) < 9:
                 continue
             seq, _src, typ, s, e, _sc, strand, _ph, at = f
-            if typ in tx_types and tx_class(typ, at):
+            if typ in ("gene", "pseudogene"):
                 a = parse_attrs(at)
+                gene_bt[a.get("ID", "")] = a.get("gene_biotype") or a.get("gene_type") or ""
+            elif typ in tx_types:
+                a = parse_attrs(at)
+                cls = tx_class(typ, gene_bt.get(a.get("Parent", "").split(",")[0]))
                 uid = a.get("ID")
-                if uid is None:
+                if not cls or uid is None:
                     continue
                 tid = a.get("transcript_id") or a.get("Name") or (uid[4:] if uid.startswith("rna-") else uid)
-                tx[uid] = Transcript(uid, tid, a.get("Parent", ""), tx_class(typ, at), seq, strand, int(s), int(e))
+                tx[uid] = Transcript(uid, tid, a.get("Parent", ""), cls, seq, strand, int(s), int(e))
+                if typ == "transcript":
+                    generic.add(uid)
             elif typ in ("exon", "CDS"):
                 a = parse_attrs(at)
                 target = exons if typ == "exon" else cds
@@ -105,6 +115,8 @@ def parse_gff3(path, tx_types=TX_TYPES):
         t.exons = sorted(set(exons.get(uid, [])))
         t.cds = sorted(set(cds.get(uid, [])))
         if not t.exons or t.strand not in "+-":
+            continue
+        if uid in generic and t.ttype == "mRNA" and not t.cds:     # `transcript` у protein_coding без CDS - не mRNA
             continue
         # границы транскрипта = внешние границы экзонов (как в карточке GENATATOR)
         t.start, t.end = t.exons[0][0], max(e for _, e in t.exons)
