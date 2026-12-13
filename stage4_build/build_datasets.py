@@ -92,10 +92,12 @@ def main():
                 lab = segmentation_labels(t)
                 if D["seg_orientation"] == "transcript" and t.strand == "-":
                     dna, lab = revcomp(dna), lab[::-1].copy()
-                # разделитель метаданных "|": в идентификаторах NCBI он встречается (gnl|JCVI|mRNA.AT1G02228.1), берём последнюю часть
-                tid_c = str(t.tid).split("|")[-1]
-                gid_c = str(t.gene_id).replace("gene-", "").split("|")[-1]
-                md = f"{tid_c}|{gid_c}|{t.ttype}|{t.strand}|{acc}|{chrom}|{t.start}:{t.end}"
+                # как в эталоне: идентификаторы с префиксами rna-/gene-; символ "|" (разделитель полей) в идентификаторах NCBI
+                # встречается (rna-gnl|JCVI|mRNA.AT1G02228.1), поэтому оставляем последнюю часть после "|"
+                def _cid(x):
+                    x = str(x)
+                    return x if "|" not in x else x.split("-", 1)[0] + "-" + x.split("|")[-1]
+                md = f"{_cid(t.uid)}|{_cid(t.gene_id)}|{t.ttype}|{t.strand}|{acc}|{chrom}|{t.start}:{t.end}"
                 st = int(t.uid in rep_ids)
                 if split == "validation":
                     seg_w[f"val-{sfx}"].add(dna, lab, md, st)

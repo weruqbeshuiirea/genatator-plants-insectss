@@ -34,6 +34,6 @@ DATASET = dict(
     boundary_width_nt=10,
     boundary_decay="exp",           # exp | gauss
     min_scaffold_len=100_000,       # короткие нехромосомные скаффолды пропускаем
-    seg_orientation="genomic",      # genomic | transcript
+    seg_orientation="genomic",      # genomic | transcript; в эталоне (human) проверено: геномная ориентация
     seg_max_n_fraction=0.0,
 )
