@@ -2,6 +2,7 @@
 import glob
 import json
 import os
+import re
 import shutil
 import subprocess
 import time
@@ -42,6 +43,10 @@ def download_assembly(acc, outdir, include="genome,gff3,seq-report"):
     return dict(fna=g("*.fna"), gff=g("*.gff"), seqreport=g("sequence_report.jsonl"), dir=outdir)
 
 
+def _snake(name):
+    return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", name).lower()
+
+
 def read_seq_report(path):
     """accession -> dict(chr_name, role, location, length). Поля читаются через .get (формат NCBI может меняться)."""
     out = {}
@@ -51,7 +56,7 @@ def read_seq_report(path):
         for l in fh:
             if not l.strip():
                 continue
-            j = json.loads(l)
+            j = {_snake(k): v for k, v in json.loads(l).items()}    # NCBI отдаёт camelCase (chrName) -> snake_case
             rec = dict(chr_name=j.get("chr_name"), role=j.get("role"),
                        location=j.get("assigned_molecule_location_type"), length=int(j.get("length", 0) or 0))
             for k in ("refseq_accession", "genbank_accession"):
